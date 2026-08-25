@@ -1,0 +1,843 @@
+<!<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#f1f5f9;
+  color:#111827;
+}
+
+header{
+  background:#111827;
+  color:white;
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+header h1{
+  font-size:22px;
+}
+
+nav button{
+  background:#2563eb;
+  border:0;
+  color:white;
+  padding:10px 15px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.container{
+  width:94%;
+  max-width:1100px;
+  margin:25px auto;
+}
+
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
+
+.hero{
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  margin-bottom:25px;
+  text-align:center;
+  box-shadow:0 3px 10px #0001;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 3px 10px #0001;
+}
+
+.card h3{
+  margin-bottom:10px;
+}
+
+.price{
+  font-size:20px;
+  font-weight:bold;
+  margin:12px 0;
+}
+
+button{
+  border:0;
+  padding:11px 15px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.buy{
+  background:#2563eb;
+  color:white;
+  width:100%;
+}
+
+.admin{
+  background:#111827;
+  color:white;
+}
+
+.delete{
+  background:#dc2626;
+  color:white;
+}
+
+.edit{
+  background:#f59e0b;
+  color:white;
+  margin-right:5px;
+}
+
+input,select{
+  width:100%;
+  padding:12px;
+  margin:7px 0 12px;
+  border:1px solid #d1d5db;
+  border-radius:8px;
+}
+
+.form-box{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:25px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #e5e7eb;
+  text-align:left;
+}
+
+.status{
+  padding:6px 9px;
+  border-radius:6px;
+  background:#fef3c7;
+}
+
+#loginPage{
+  max-width:400px;
+  margin:80px auto;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  color:#64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🎮 MR.STEVE GAME SHOP</h1>
+
+<nav>
+<button onclick="showPage('home')">
+Shop
+</button>
+
+<button onclick="showPage('admin')">
+Admin
+</button>
+</nav>
+
+</header>
+
+
+<div class="container">
+
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+
+<h2>🎮 Game Top-Up Shop</h2>
+
+<p>Fast • Secure • Reliable</p>
+
+</div>
+
+<div id="productList" class="products"></div>
+
+</section>
+
+
+
+<!-- ORDER -->
+
+<section id="order" class="page">
+
+<div class="form-box">
+
+<h2>🛒 Create Order</h2>
+
+<br>
+
+<p id="orderProduct"></p>
+
+<input
+id="playerId"
+placeholder="Player ID"
+>
+
+<input
+id="serverId"
+placeholder="Server ID"
+>
+
+<button
+class="buy"
+onclick="createOrder()">
+
+CONFIRM ORDER
+
+</button>
+
+<br><br>
+
+<button onclick="showPage('home')">
+← Back
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ADMIN LOGIN -->
+
+<section id="loginPage" class="page">
+
+<div class="form-box">
+
+<h2>🔐 Admin Login</h2>
+
+<br>
+
+<input
+id="adminUser"
+placeholder="Username"
+>
+
+<input
+id="adminPass"
+type="password"
+placeholder="Password"
+>
+
+<button
+class="admin"
+onclick="login()">
+
+LOGIN
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ADMIN -->
+
+<section id="admin" class="page">
+
+<div class="hero">
+
+<h2>👨‍💻 Admin Dashboard</h2>
+
+<p>Manage your products and orders</p>
+
+</div>
+
+
+<!-- ADD PRODUCT -->
+
+<div class="form-box">
+
+<h3>➕ Add Product</h3>
+
+<input
+id="productName"
+placeholder="Product name"
+>
+
+<input
+id="productPrice"
+type="number"
+placeholder="Price (Ks)"
+>
+
+<button
+class="admin"
+onclick="addProduct()">
+
+ADD PRODUCT
+
+</button>
+
+</div>
+
+
+<!-- PRODUCTS -->
+
+<div class="form-box">
+
+<h3>💎 Products</h3>
+
+<br>
+
+<div id="adminProducts"></div>
+
+</div>
+
+
+<!-- ORDERS -->
+
+<div class="form-box">
+
+<h3>📋 Orders</h3>
+
+<br>
+
+<div style="overflow-x:auto">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Product</th>
+<th>Player ID</th>
+<th>Server</th>
+<th>Price</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody id="orderList"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<footer>
+
+© 2026 MR.STEVE GAME SHOP
+
+</footer>
+
+
+
+<script>
+
+/* =========================
+   DATA
+========================= */
+
+let products =
+JSON.parse(localStorage.getItem("products")) || [
+
+{
+ id:1,
+ name:"86 Diamonds",
+ price:2500
+},
+
+{
+ id:2,
+ name:"172 Diamonds",
+ price:5000
+},
+
+{
+ id:3,
+ name:"257 Diamonds",
+ price:7500
+},
+
+{
+ id:4,
+ name:"344 Diamonds",
+ price:10000
+}
+
+];
+
+
+let orders =
+JSON.parse(localStorage.getItem("orders")) || [];
+
+let selectedProduct = null;
+
+
+
+/* =========================
+   PAGE SYSTEM
+========================= */
+
+function showPage(page){
+
+document
+.querySelectorAll(".page")
+.forEach(p =>
+p.classList.remove("active")
+);
+
+if(page === "admin"){
+
+document
+.getElementById("loginPage")
+.classList.add("active");
+
+return;
+
+}
+
+document
+.getElementById(page)
+.classList.add("active");
+
+}
+
+
+
+/* =========================
+   PRODUCTS
+========================= */
+
+function renderProducts(){
+
+let box =
+document.getElementById("productList");
+
+box.innerHTML="";
+
+products.forEach(product => {
+
+box.innerHTML += `
+
+<div class="card">
+
+<h3>💎 ${product.name}</h3>
+
+<div class="price">
+${Number(product.price).toLocaleString()} Ks
+</div>
+
+<button
+class="buy"
+onclick="openOrder(${product.id})">
+
+BUY NOW
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+
+function renderAdminProducts(){
+
+let box =
+document.getElementById("adminProducts");
+
+box.innerHTML=""
+
+products.forEach(product => {
+
+box.innerHTML += `
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px;
+border-bottom:1px solid #ddd;
+">
+
+<div>
+
+<b>${product.name}</b>
+
+<br>
+
+${Number(product.price).toLocaleString()} Ks
+
+</div>
+
+<div>
+
+<button
+class="edit"
+onclick="editProduct(${product.id})">
+
+EDIT
+
+</button>
+
+<button
+class="delete"
+onclick="deleteProduct(${product.id})">
+
+DELETE
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+
+/* =========================
+   ADD PRODUCT
+========================= */
+
+function addProduct(){
+
+let name =
+document.getElementById("productName").value;
+
+let price =
+document.getElementById("productPrice").value;
+
+if(!name || !price){
+
+alert("Please enter product name and price.");
+
+return;
+
+}
+
+products.push({
+
+id:Date.now(),
+
+name:name,
+
+price:Number(price)
+
+});
+
+saveProducts();
+
+document.getElementById("productName").value="";
+
+document.getElementById("productPrice").value="";
+
+alert("Product added!");
+
+}
+
+
+
+/* =========================
+   EDIT PRODUCT
+========================= */
+
+function editProduct(id){
+
+let product =
+products.find(p => p.id === id);
+
+let newName =
+prompt("Product name:",product.name);
+
+if(newName === null) return;
+
+let newPrice =
+prompt("Price:",product.price);
+
+if(newPrice === null) return;
+
+product.name = newName;
+
+product.price = Number(newPrice);
+
+saveProducts();
+
+}
+
+
+
+/* =========================
+   DELETE PRODUCT
+========================= */
+
+function deleteProduct(id){
+
+if(!confirm("Delete this product?"))
+return;
+
+products =
+products.filter(p => p.id !== id);
+
+saveProducts();
+
+}
+
+
+
+/* =========================
+   SAVE PRODUCTS
+========================= */
+
+function saveProducts(){
+
+localStorage.setItem(
+"products",
+JSON.stringify(products)
+);
+
+renderProducts();
+renderAdminProducts();
+
+}
+
+
+
+/* =========================
+   ORDER
+========================= */
+
+function openOrder(id){
+
+selectedProduct =
+products.find(p => p.id === id);
+
+document.getElementById(
+"orderProduct"
+).innerHTML = `
+
+<b>Product:</b>
+${selectedProduct.name}
+
+<br>
+
+<b>Price:</b>
+${selectedProduct.price.toLocaleString()} Ks
+
+`;
+
+showPage("order");
+
+}
+
+
+
+function createOrder(){
+
+let playerId =
+document.getElementById("playerId").value;
+
+let serverId =
+document.getElementById("serverId").value;
+
+if(!playerId || !serverId){
+
+alert("Please enter Player ID and Server ID.");
+
+return;
+
+}
+
+let order = {
+
+id:"ORD-" + Date.now(),
+
+product:selectedProduct.name,
+
+playerId:playerId,
+
+serverId:serverId,
+
+price:selectedProduct.price,
+
+status:"Pending"
+
+};
+
+orders.push(order);
+
+localStorage.setItem(
+"orders",
+JSON.stringify(orders)
+);
+
+alert(
+"Order created successfully!\n\n" +
+"Order ID: " + order.id
+);
+
+document.getElementById("playerId").value="";
+
+document.getElementById("serverId").value="";
+
+showPage("home");
+
+renderOrders();
+
+}
+
+
+
+/* =========================
+   ORDERS
+========================= */
+
+function renderOrders(){
+
+let box =
+document.getElementById("orderList");
+
+box.innerHTML="";
+
+orders.forEach(order => {
+
+box.innerHTML += `
+
+<tr>
+
+<td>${order.product}</td>
+
+<td>${order.playerId}</td>
+
+<td>${order.serverId}</td>
+
+<td>
+${Number(order.price).toLocaleString()} Ks
+</td>
+
+<td>
+<span class="status">
+${order.status}
+</span>
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+
+
+/* =========================
+   ADMIN LOGIN
+========================= */
+
+function login(){
+
+let username =
+document.getElementById("adminUser").value;
+
+let password =
+document.getElementById("adminPass").value;
+
+
+/*
+ DEMO LOGIN ONLY
+
+ Change these later when
+ backend authentication is added.
+*/
+
+if(
+username === "admin" &&
+password === "1234"
+){
+
+document
+.getElementById("loginPage")
+.classList.remove("active");
+
+document
+.getElementById("admin")
+.classList.add("active");
+
+renderAdminProducts();
+
+renderOrders();
+
+}else{
+
+alert("Wrong username or password.");
+
+}
+
+}
+
+
+
+/* =========================
+   START
+========================= */
+
+renderProducts();
+
+renderOrders();
+
+</script>
+
+</body>
+</html>
