@@ -380,34 +380,7 @@ ADD PRODUCT
    DATA
 ========================= */
 
-let products =
-JSON.parse(localStorage.getItem("products")) || [
-
-{
- id:1,
- name:"86 Diamonds",
- price:2500
-},
-
-{
- id:2,
- name:"172 Diamonds",
- price:5000
-},
-
-{
- id:3,
- name:"257 Diamonds",
- price:7500
-},
-
-{
- id:4,
- name:"344 Diamonds",
- price:10000
-}
-
-];
+let products = [];
 
 
 let orders =
@@ -838,7 +811,7 @@ renderOrders();
 loadProductsFromSupabase();
 async function loadProductsFromSupabase() {
   const supabaseUrl = "https://xbzynmecfnhaevjrbdju.supabase.co";
-  const supabaseKey = "sb_publishable_..."; // sb_publishable_QYRLbFNAPQHa5XcR0UC73Q_mJVSAlVj
+  const supabaseKey = "sb_publishable_..."; //sb_publishable_QYRLbFNAPQHa5XcR0UC73Q_mJVSAlVj
 
   const response = await fetch(`${supabaseUrl}/rest/v1/products`, {
     headers: {
@@ -865,7 +838,7 @@ async function loadProductsFromSupabase() {
     "https://xbzynmecfnhaevjrbdju.supabase.co/rest/v1/products?select=*",
     {
       headers: {
-        "sb_publishable_QYRLbFNAPQHa5XcR0UC73Q_mJVSAlVj": "YOUR_PUBLISHABLE_KEY"
+        "sb_publishable_QYRLbFNAPQHa5XcR0UC73Q_mJVSAlVj": "sb_publishable_QYRLbFNAPQHa5XcR0UC73Q_mJVSAlVj"
       }
     }
   );
