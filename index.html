@@ -833,31 +833,7 @@ async function loadProductsFromSupabase() {
 
   console.log("Products loaded:", data);
 }
-async function loadProductsFromSupabase() {
-  const response = await fetch(
-    "https://xbzynmecfnhaevjrbdju.supabase.co/rest/v1/products?select=*",
-    {
-      headers: {
-        "sb_publishable_QYRLbFNAPQHa5XcR0UC73Q_mJVSAlVj": "sb_publishable_QYRLbFNAPQHa5XcR0UC73Q_mJVSAlVj"
-      }
-    }
-  );
 
-  if (!response.ok) {
-    console.log("Supabase error:", response.status);
-    return;
-  }
-
-  const data = await response.json();
-
-  products = data;
-
-  renderProducts();
-  renderAdminProducts();
-  loadProductsFromSupabase();
-
-  console.log("Products loaded:", data);
-    }
  </script>
  </body>
  </html>
