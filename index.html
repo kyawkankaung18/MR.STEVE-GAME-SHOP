@@ -1,4 +1,4 @@
-<!<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <style>
@@ -472,7 +472,7 @@ ${Number(product.price).toLocaleString()} Ks
 
 <button
 class="buy"
-onclick="openOrder(${product.id})">
+onclick="openOrder('${product.id}')">
 
 BUY NOW
 
@@ -521,7 +521,7 @@ ${Number(product.price).toLocaleString()} Ks
 
 <button
 class="edit"
-onclick="editProduct(${product.id})">
+onclick="editProduct('${product.id}')">
 
 EDIT
 
@@ -529,7 +529,7 @@ EDIT
 
 <button
 class="delete"
-onclick="deleteProduct(${product.id})">
+onclick="deleteProduct('${product.id}')">
 
 DELETE
 
@@ -834,10 +834,57 @@ alert("Wrong username or password.");
 ========================= */
 
 renderProducts();
-
 renderOrders();
+loadProductsFromSupabase();
+async function loadProductsFromSupabase() {
+  const supabaseUrl = "https://xbzynmecfnhaevjrbdju.supabase.co";
+  const supabaseKey = "sb_publishable_..."; // sb_publishable_QYRLbFNAPQHa5XcR0UC73Q_mJVSAlVj
 
-</script>
+  const response = await fetch(`${supabaseUrl}/rest/v1/products`, {
+    headers: {
+      "apikey": supabaseKey,
+      "Authorization": `Bearer ${supabaseKey}`
+    }
+  });
 
-</body>
-</html>
+  if (!response.ok) {
+    console.log("Supabase error:", response.statusText);
+    return;
+  }
+
+  const data = await response.json();
+  products = data;
+
+  renderProducts();
+  renderAdminProducts();
+
+  console.log("Products loaded:", data);
+}
+async function loadProductsFromSupabase() {
+  const response = await fetch(
+    "https://xbzynmecfnhaevjrbdju.supabase.co/rest/v1/products?select=*",
+    {
+      headers: {
+        "sb_publishable_QYRLbFNAPQHa5XcR0UC73Q_mJVSAlVj": "YOUR_PUBLISHABLE_KEY"
+      }
+    }
+  );
+
+  if (!response.ok) {
+    console.log("Supabase error:", response.status);
+    return;
+  }
+
+  const data = await response.json();
+
+  products = data;
+
+  renderProducts();
+  renderAdminProducts();
+  loadProductsFromSupabase();
+
+  console.log("Products loaded:", data);
+    }
+ </script>
+ </body>
+ </html>
